@@ -44,7 +44,8 @@ python skills/scamwright/scripts/sw.py scan --text "TxTag: You have an unpaid to
 ```
 
 ```text
-risk: high  score: 6  hard red flag: yes
+risk: high  score: 8  hard red flag: yes
+  [2] urgency or deadline   "Pay now"
   [2] small unpaid toll, fee or delivery charge   "unpaid toll"
   https://txtag-pay.top/pay  host=txtag-pay.top  domain=txtag-pay.top  score=4
     [3] names 'txtag' but the domain is txtag-pay.top, not txtag.org
@@ -60,4 +61,4 @@ More examples on [Checker commands](Checker-Commands).
 python -m unittest discover -s tests
 ```
 
-On 0.2.1 this runs 9 tests.
+On 0.2.2 this runs 10 tests.

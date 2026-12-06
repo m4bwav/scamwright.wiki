@@ -39,7 +39,7 @@ Fundraising texts, petitions and political messages are often real. The skill sa
 
 ## How the checker's risk level is computed
 
-From `sw.py` 0.2.1:
+From `sw.py` 0.2.2:
 
 - Each matched message flag adds its weight. Each link adds its own score, capped at 6 per link.
 - `high`: any hard flag, or a total of 9 or more.

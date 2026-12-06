@@ -1,4 +1,4 @@
-Every code `sw.py` 0.2.1 can emit, taken from the source. The weight is what the code adds to the score. The label is the text the checker prints.
+Every code `sw.py` 0.2.2 can emit, taken from the source. The weight is what the code adds to the score. The label is the text the checker prints.
 
 ## Message flags (`scan`)
 
@@ -75,5 +75,4 @@ They match the rule on [How verdicts are reached](How-Verdicts-Are-Reached#rules
 
 - The patterns are English only.
 - A flag is a regular expression match, so wording outside the pattern slips past (see the rental example on [Checker commands](Checker-Commands#a-rental-scam)).
-- `tracking-id` fires on short ordinary paths such as `/login`.
 - No flag means nothing was matched, not that the message is safe.

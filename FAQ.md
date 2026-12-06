@@ -8,7 +8,7 @@ No. `sw.py url` reads the address as text and never fetches it, and the skill te
 
 ## Why did a real company's link get flagged?
 
-Some flags are common on real sites too: cheap TLDs such as `.info`, plain `http`, a short path such as `/login` (read as a per-person ID). They weigh 1. Look for the weight-3 findings and check the domain belongs to the sender.
+Some flags are common on real sites too: cheap TLDs such as `.info`, plain `http`. They weigh 1. Look for the weight-3 findings and check the domain belongs to the sender.
 
 ## Why does the risk say `high` when the score is low?
 

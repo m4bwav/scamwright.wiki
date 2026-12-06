@@ -1,6 +1,6 @@
 `sw.py` is the checker the skill runs. It lives at `skills/scamwright/scripts/sw.py`, needs Python 3.10 or later, and uses only the standard library. It never fetches a URL: every link check is done on the text of the address.
 
-All output below was printed by `sw.py` 0.2.1 on 2026-12-05. Commands are shown from the repository root.
+All output below was printed by `sw.py` 0.2.2 on 2026-12-05. Commands are shown from the repository root.
 
 ## Usage
 
@@ -24,7 +24,8 @@ python skills/scamwright/scripts/sw.py scan --text "TxTag: You have an unpaid to
 ```
 
 ```text
-risk: high  score: 6  hard red flag: yes
+risk: high  score: 8  hard red flag: yes
+  [2] urgency or deadline   "Pay now"
   [2] small unpaid toll, fee or delivery charge   "unpaid toll"
   https://txtag-pay.top/pay  host=txtag-pay.top  domain=txtag-pay.top  score=4
     [3] names 'txtag' but the domain is txtag-pay.top, not txtag.org
@@ -54,14 +55,15 @@ python skills/scamwright/scripts/sw.py scan --text "I'm working overseas right n
 ```
 
 ```text
-risk: elevated  score: 7  hard red flag: no
+risk: high  score: 10  hard red flag: yes
+  [3] wire or 'safe account' transfer   "Wire the deposit"
   [3] absent owner plus pay before viewing   ""
   [2] owner abroad or can't show the place   "overseas right now so I can't show"
   [2] pay before viewing, keys by mail   "deposit to hold it"
 Heuristic hint only. Verify the sender and domain before giving a verdict.
 ```
 
-When both rental flags fire, `scan` adds `rental-combo` (weight 3, empty match). "Wire the deposit" does not match the `wire-safe` flag, which looks for "wire the money", "wire funds" or a "safe account".
+When both rental flags fire, `scan` adds `rental-combo` (weight 3, empty match). Since 0.2.2 "wire the deposit", "wire the payment" and "wire the rent" match the `wire-safe` hard flag.
 
 ### A petition text with an opt-out
 
@@ -120,16 +122,15 @@ python skills/scamwright/scripts/sw.py url "https://pollsample-research.netlify.
 https://pollsample-research.netlify.app/hd-7/?id=QX7RB2KD  host=pollsample-research.netlify.app  domain=pollsample-research.netlify.app  score=3
   [2] free hosting (netlify.app): anyone can make this address in minutes
   [1] per-person ID in the link: opening it confirms your number or address is live
-http://192.168.4.20:8080/login  host=192.168.4.20  domain=4.20  score=6
+http://192.168.4.20:8080/login  host=192.168.4.20  domain=192.168.4.20  score=5
   [3] link goes to a raw IP address
-  [1] per-person ID in the link: opening it confirms your number or address is live
   [1] plain http link
   [1] unusual port 8080
 https://www.usps.com/  host=www.usps.com  domain=usps.com  score=0
   no offline red flags (still check the domain belongs to the sender)
 ```
 
-Two things to know from this run. On a free host the domain shown keeps the site's own label (`pollsample-research.netlify.app`), since that is what someone registered. For a raw IP address the `domain` field is the last two numbers, which means nothing; read the raw-IP finding instead. The `/login` path was reported as a per-person ID: any path that ends in five to eight letters or digits and is ten characters or shorter gets that flag, so treat it as a weak sign.
+Two things to know from this run. On a free host the domain shown keeps the site's own label (`pollsample-research.netlify.app`), since that is what someone registered. For a raw IP address the `domain` field is the IP itself. Since 0.2.2 a short path counts as a per-person ID only when it mixes letters and digits, so `/login` no longer does.
 
 ### The @ trick
 
@@ -138,9 +139,8 @@ python skills/scamwright/scripts/sw.py url "https://www.chase.com@evil.example/l
 ```
 
 ```text
-https://www.chase.com@evil.example/login  host=evil.example  domain=evil.example  score=4
+https://www.chase.com@evil.example/login  host=evil.example  domain=evil.example  score=3
   [3] '@' in the address: the real host is evil.example, not 'www.chase.com'
-  [1] per-person ID in the link: opening it confirms your number or address is live
 ```
 
 ### JSON

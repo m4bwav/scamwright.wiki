@@ -40,6 +40,7 @@ The skill is an [evergreen](https://github.com/m4bwav/evergreen-protocol) unit, 
 
 | Version | Date | Change |
 |---|---|---|
+| 0.2.2 | 2026-12-05 | sw.py fixes found while writing this wiki (tracking ID, raw IP, urgency, wire) |
 | 0.2.1 | 2026-12-05 | first research refresh (reporting routes, recovery-scam warning) |
 | 0.2.0 | 2026-12-04 | rental flags `owner-away`, `sight-unseen`, `rental-combo` |
 | 0.1.0 | 2026-11-18 | first version: skill, references, `sw.py scan` and `url` |
