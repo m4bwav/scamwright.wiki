@@ -13,6 +13,7 @@ Using it
 Contributing
 
 - [Development](Development)
+- [Command list](Command-List)
 
 Elsewhere
 

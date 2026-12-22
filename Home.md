@@ -14,5 +14,6 @@ You paste the message, save the email as a file or describe the call. The agent 
 - [Privacy](Privacy): what the agent searches for and what it never sends
 - [FAQ](FAQ)
 - [Development](Development): tests, layout and how the skill keeps current
+- [Command list](Command-List): every command of `sw.py` 0.4.1 with its options, from the tool's own help.
 
 Source and issues: [m4bwav/scamwright](https://github.com/m4bwav/scamwright).
