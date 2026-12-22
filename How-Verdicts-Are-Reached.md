@@ -22,16 +22,22 @@ Being unsure is allowed. The skill says "Unclear" and gives the way to verify; i
 
 ## Rules that override everything
 
-A real bank, agency or company never asks for:
+A real bank, agency or company that contacts you never asks for:
 
 - a one-time code or a password
 - gift cards
 - crypto
 - a wire to a "safe account"
+- cash by mail or by courier
 - remote access to your computer
 - secrecy
+- that you type a code from its message into a sign-in page, even a genuine one
 
 Any one of these makes the verdict Scam on its own. In the checker, most of them are "hard" flags that push the risk to `high` whatever the score (see [Red flags](Red-Flags#hard-flags)).
+
+## A real page can still be the trap
+
+Two tricks need no fake site. One shows a genuine Microsoft or Google screen that asks you to let an unknown app read your mail. The other sends you a code to type in at a genuine sign-in page, which signs the sender in. The address is right and nobody asks for a password, so look at what you are allowing, not only at where you are.
 
 ## Legit but pushy
 
@@ -39,10 +45,12 @@ Fundraising texts, petitions and political messages are often real. The skill sa
 
 ## How the checker's risk level is computed
 
-From `sw.py` 0.2.2:
+From `sw.py` 0.4.0:
 
 - Each matched message flag adds its weight. Each link adds its own score, capped at 6 per link.
 - `high`: any hard flag, or a total of 9 or more.
 - `elevated`: 5 to 8.
 - `some`: 2 to 4.
 - `low`: 0 or 1.
+
+`low` means that little matched, not that the message is safe. On real scam texts it had not seen, the checker said `low` for 38% ([how good it is](Red-Flags#how-good-it-is)).

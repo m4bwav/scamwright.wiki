@@ -8,11 +8,15 @@ No. `sw.py url` reads the address as text and never fetches it, and the skill te
 
 ## Why did a real company's link get flagged?
 
-Some flags are common on real sites too: cheap TLDs such as `.info`, plain `http`. They weigh 1. Look for the weight-3 findings and check the domain belongs to the sender.
+Some findings are common on real sites too: cheap endings such as `.info`, plain `http`. They weigh 1. Look for the weight-3 findings and check that the domain belongs to the sender. A genuine security alert often gets `some`.
+
+## The checker says `low`. Is the message safe?
+
+No. `low` means that little matched. On real scam texts it had not seen, the checker said `low` for 38%, and for 23% of scam emails. Check who sent it.
 
 ## Why does the risk say `high` when the score is low?
 
-One hard flag (gift cards, crypto, a wire to a "safe account", a request for a code, remote access, a brand on the wrong domain, an `@` trick, punycode or non-ASCII host) makes the risk `high` on its own. See [Red flags](Red-Flags#hard-flags).
+One hard flag (gift cards, crypto, a wire to a "safe account", cash for a courier, a request for a code, remote access, a brand on the wrong domain, a copy such as `paypa1`, an `@` trick) makes the risk `high` on its own. See [Red flags](Red-Flags#hard-flags).
 
 ## The text says "Reply STOP to unsubscribe". Does that make it legit?
 
@@ -20,7 +24,7 @@ No. The checker lists it as a good sign and adds that scammers copy it. It does 
 
 ## Does it work in languages other than English?
 
-The checker's patterns are English only. The agent can still reason about a message in another language and search for the sender, but `scan` will match little.
+The checker's word patterns are English only. The skill has the agent translate the message first and keep the sender, the links and the numbers as they are. The link checks work in any language.
 
 ## I already paid. What now?
 
@@ -36,4 +40,4 @@ No. It is one skill file and one script. Any agent that can read `skills/scamwri
 
 ## How does it keep up with new scams?
 
-The skill re-checks FTC, FBI IC3 and similar guidance on a schedule and records findings in `RESEARCH.md` and lessons in `LEARNINGS.md`. 0.2.1 was the first such refresh. See [Development](Development#keeping-current).
+The skill re-checks FTC, FBI IC3 and similar guidance on a schedule and records findings in `RESEARCH.md` and lessons in `LEARNINGS.md`. The last one was on 2026-12-22 (0.4.0). See [Development](Development#keeping-current).
